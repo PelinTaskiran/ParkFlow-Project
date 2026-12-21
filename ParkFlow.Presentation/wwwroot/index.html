@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParkFlow canlı doluluk</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header>
+    <h1>ParkFlow</h1>
+    <nav><a href="index.html" aria-current="page">Dolu yerler</a><a href="park.html">Araç park et</a></nav>
+    <p id="connection" role="status">Bağlanıyor</p>
+  </header>
+  <main class="home">
+    <div class="lot">
+      <div id="row-top" class="row"></div>
+      <div class="lane"><p id="summary"></p></div>
+      <div id="row-bottom" class="row"></div>
+    </div>
+    <aside>
+      <form id="lookup">
+        <label for="plate">Plaka numarası</label>
+        <input id="plate" maxlength="15" autocomplete="off" spellcheck="false" placeholder="34 ABC 123" required>
+        <button>Sorgula</button>
+      </form>
+      <p id="lookup-error" class="error" role="alert"></p>
+      <dl id="result" hidden>
+        <dt>Plaka</dt><dd id="result-plate"></dd>
+        <dt>Süre</dt><dd id="result-duration" class="duration"></dd>
+        <dt>Ücret</dt><dd id="result-price"></dd>
+      </dl>
+    </aside>
+  </main>
+  <script src="js/signalr.min.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

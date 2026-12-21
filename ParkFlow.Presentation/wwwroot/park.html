@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParkFlow araç park et</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header>
+    <h1>ParkFlow</h1>
+    <nav><a href="index.html">Dolu yerler</a><a href="park.html" aria-current="page">Araç park et</a></nav>
+    <p id="connection" role="status">Bağlanıyor</p>
+  </header>
+  <main>
+    <form id="login" class="login" hidden>
+      <h2>Yönetici girişi</h2>
+      <label>Kullanıcı adı <input id="user-name" autocomplete="username" required></label>
+      <label>Parola <input id="password" type="password" autocomplete="current-password" required></label>
+      <button>Giriş yap</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+
+    <section id="parking" hidden>
+      <p id="message" class="message" role="status">Arabayı boş bir yere sürükleyin veya yere tıklayın.</p>
+      <div class="lot">
+        <div id="row-top" class="row"></div>
+        <div class="lane">
+          <div id="car" class="car" aria-hidden="true"></div>
+          <label>Plaka <input id="plate" maxlength="15" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <div id="row-bottom" class="row"></div>
+      </div>
+    </section>
+  </main>
+  <script src="js/signalr.min.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/park.js"></script>
+</body>
+</html>

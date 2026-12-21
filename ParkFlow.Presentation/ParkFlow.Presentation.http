@@ -1,0 +1,49 @@
+@host = http://localhost:5195
+@token = login-cevabindaki-token
+# Tarihleri ileri bir zamana göre güncelleyin.
+@start = 2027-01-15T10:00:00%2B03:00
+@end = 2027-01-15T12:00:00%2B03:00
+
+### Canlı doluluk (herkese açık)
+GET {{host}}/api/spots/occupancy
+
+### Kayıt
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "userName": "ayse", "password": "Parola123" }
+
+### Giriş (yönetici için: admin / Admin123!)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "ayse", "password": "Parola123" }
+
+### Boş yerler
+GET {{host}}/api/spots/available?vehicleType=Car&start={{start}}&end={{end}}
+
+### Rezervasyon. İkinci kez gönderince 409 döner.
+POST {{host}}/api/reservations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "spotId": 1, "plateNumber": "34 ABC 123", "vehicleType": "Car", "startTime": "2027-01-15T10:00:00+03:00", "endTime": "2027-01-15T12:00:00+03:00" }
+
+### Rezervasyonlarım
+GET {{host}}/api/reservations
+Authorization: Bearer {{token}}
+
+### Tüm rezervasyonlar (müşteri token'ı ile 403)
+GET {{host}}/api/reservations?all=true
+Authorization: Bearer {{token}}
+
+### İptal
+POST {{host}}/api/reservations/1/cancel
+Authorization: Bearer {{token}}
+
+### Yeni park yeri (yalnızca yönetici)
+POST {{host}}/api/spots
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "code": "A09", "vehicleType": "Car" }
