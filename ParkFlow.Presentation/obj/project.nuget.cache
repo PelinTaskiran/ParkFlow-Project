@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "dgSpecHash": "ATkQUsVMFMg=",
+  "success": false,
+  "projectFilePath": "C:\\Users\\esman\\ParkFlow-Project\\ParkFlow.Presentation\\ParkFlow.Presentation.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "Yerel kaynak 'C:\\Program Files\\DevExpress 25.1\\Components\\Offline Packages' mevcut değil.",
+      "projectPath": "C:\\Users\\esman\\ParkFlow-Project\\ParkFlow.Presentation\\ParkFlow.Presentation.csproj",
+      "filePath": "C:\\Users\\esman\\ParkFlow-Project\\ParkFlow.Presentation\\ParkFlow.Presentation.csproj",
+      "libraryId": "Microsoft.AspNetCore.OpenApi",
+      "targetGraphs": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+@ParkFlow.Presentation_HostAddress = http://localhost:5195
+
+GET {{ParkFlow.Presentation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
