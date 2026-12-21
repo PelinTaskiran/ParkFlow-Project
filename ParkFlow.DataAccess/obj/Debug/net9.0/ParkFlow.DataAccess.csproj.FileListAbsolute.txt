@@ -1,0 +1,15 @@
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\bin\Debug\net9.0\ParkFlow.DataAccess.deps.json
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\bin\Debug\net9.0\ParkFlow.DataAccess.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\bin\Debug\net9.0\ParkFlow.DataAccess.pdb
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\bin\Debug\net9.0\ParkFlow.Domain.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\bin\Debug\net9.0\ParkFlow.Domain.pdb
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\ParkFlow.DataAccess.csproj.AssemblyReference.cache
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\ParkFlow.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\ParkFlow.DataAccess.AssemblyInfoInputs.cache
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\ParkFlow.DataAccess.AssemblyInfo.cs
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\ParkFlow.DataAccess.csproj.CoreCompileInputs.cache
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\ParkFlow.549EC5B4.Up2Date
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\ParkFlow.DataAccess.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\refint\ParkFlow.DataAccess.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\ParkFlow.DataAccess.pdb
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.DataAccess\obj\Debug\net9.0\ref\ParkFlow.DataAccess.dll

@@ -1,0 +1,15 @@
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\bin\Debug\net9.0\ParkFlow.Business.deps.json
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\bin\Debug\net9.0\ParkFlow.Business.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\bin\Debug\net9.0\ParkFlow.Business.pdb
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\bin\Debug\net9.0\ParkFlow.Domain.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\bin\Debug\net9.0\ParkFlow.Domain.pdb
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\ParkFlow.Business.csproj.AssemblyReference.cache
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\ParkFlow.Business.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\ParkFlow.Business.AssemblyInfoInputs.cache
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\ParkFlow.Business.AssemblyInfo.cs
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\ParkFlow.Business.csproj.CoreCompileInputs.cache
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\ParkFlow.B5356E91.Up2Date
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\ParkFlow.Business.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\refint\ParkFlow.Business.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\ParkFlow.Business.pdb
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Business\obj\Debug\net9.0\ref\ParkFlow.Business.dll

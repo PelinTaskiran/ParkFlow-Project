@@ -1,0 +1,11 @@
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\bin\Debug\net9.0\ParkFlow.Domain.deps.json
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\bin\Debug\net9.0\ParkFlow.Domain.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\bin\Debug\net9.0\ParkFlow.Domain.pdb
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\obj\Debug\net9.0\ParkFlow.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\obj\Debug\net9.0\ParkFlow.Domain.AssemblyInfoInputs.cache
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\obj\Debug\net9.0\ParkFlow.Domain.AssemblyInfo.cs
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\obj\Debug\net9.0\ParkFlow.Domain.csproj.CoreCompileInputs.cache
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\obj\Debug\net9.0\ParkFlow.Domain.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\obj\Debug\net9.0\refint\ParkFlow.Domain.dll
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\obj\Debug\net9.0\ParkFlow.Domain.pdb
+C:\Users\esman\Desktop\ParkFlow-Project-v4\ParkFlow.Domain\obj\Debug\net9.0\ref\ParkFlow.Domain.dll
