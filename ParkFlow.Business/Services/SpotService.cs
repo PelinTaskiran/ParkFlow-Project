@@ -6,37 +6,40 @@ using ParkFlow.Domain.Repositories;
 
 namespace ParkFlow.Business.Services;
 
-public class SpotService(IUnitOfWork unitOfWork, TimeProvider clock)
+public class SpotService(IUnitOfWork unitOfWork, PricingService pricing, TimeProvider clock)
 {
     private DateTime UtcNow => clock.GetUtcNow().UtcDateTime;
 
     public async Task<OccupancySnapshot> GetOccupancyAsync(CancellationToken ct = default)
     {
         var now = UtcNow;
-        var occupied = (await unitOfWork.Reservations.GetOngoingAsync(now, ct)).Select(r => r.ParkingSpotId)
-            .Concat((await unitOfWork.Sessions.GetOpenAsync(ct)).Select(s => s.ParkingSpotId))
-            .ToHashSet();
+        var reservations = (await unitOfWork.Reservations.GetUnfinishedAsync(now, ct)).ToLookup(r => r.ParkingSpotId);
+        var parked = (await unitOfWork.Sessions.GetOpenAsync(ct)).Select(s => s.ParkingSpotId).ToHashSet();
         var spots = (await unitOfWork.Spots.GetAllAsync(ct))
             .Where(s => s.IsActive)
             .OrderBy(s => s.Code, StringComparer.Ordinal)
-            .Select(s => new SpotOccupancy(s.Id, s.Code, s.VehicleType, occupied.Contains(s.Id)))
+            .Select(s => new SpotOccupancy(
+                s.Id, s.Code, s.VehicleType,
+                parked.Contains(s.Id) || reservations[s.Id].Any(r => r.StartUtc <= now),
+                [.. reservations[s.Id].Select(r => new TimeSlot(r.StartUtc, r.EndUtc))]))
             .ToList();
 
         return new OccupancySnapshot(now, spots.Count, spots.Count(s => s.IsOccupied), spots);
     }
 
-    public async Task<IReadOnlyList<SpotDto>> GetAvailableAsync(
+    public async Task<IReadOnlyList<AvailableSpotDto>> GetAvailableAsync(
         VehicleType vehicleType, DateTime startUtc, DateTime endUtc, CancellationToken ct = default)
     {
         ReservationService.ValidateRange(startUtc, endUtc);
         var reserved = await unitOfWork.Reservations.GetReservedSpotIdsAsync(startUtc, endUtc, ct);
-
         var taken = (await unitOfWork.Sessions.GetOpenAsync(ct)).Select(s => s.ParkingSpotId).ToHashSet();
+
+        var price = pricing.Calculate(vehicleType, startUtc, endUtc);
 
         return [.. (await unitOfWork.Spots.GetAllAsync(ct))
             .Where(s => s.IsActive && s.VehicleType == vehicleType && !reserved.Contains(s.Id) && !taken.Contains(s.Id))
             .OrderBy(s => s.Code, StringComparer.Ordinal)
-            .Select(ToDto)];
+            .Select(s => new AvailableSpotDto(s.Id, s.Code, s.VehicleType, price, PricingService.ReservationFee))];
     }
 
     public async Task<SpotDto> CreateAsync(string code, VehicleType vehicleType, CancellationToken ct = default)

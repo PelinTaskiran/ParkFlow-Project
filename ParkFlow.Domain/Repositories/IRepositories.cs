@@ -27,8 +27,8 @@ public interface IReservationRepository : IRepository<Reservation>
     /// <summary>Aralıkla kesişen aktif rezervasyonu olan bütün yerlerin kimlikleri.</summary>
     Task<IReadOnlySet<int>> GetReservedSpotIdsAsync(DateTime startUtc, DateTime endUtc, CancellationToken ct = default);
 
-    /// <summary>Verilen anda süren aktif rezervasyonlar.</summary>
-    Task<IReadOnlyList<Reservation>> GetOngoingAsync(DateTime atUtc, CancellationToken ct = default);
+    /// <summary>Süren ve gelecekteki aktif rezervasyonlar, başlangıç sırasıyla.</summary>
+    Task<IReadOnlyList<Reservation>> GetUnfinishedAsync(DateTime nowUtc, CancellationToken ct = default);
 
     Task<bool> HasUnfinishedAsync(int spotId, DateTime nowUtc, CancellationToken ct = default);
 

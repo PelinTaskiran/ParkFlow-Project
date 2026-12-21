@@ -12,6 +12,7 @@ dotnet run --project ParkFlow.Presentation --launch-profile http
 ```
 
 - Dolu yerler ve plaka sorgulama: http://localhost:5195
+- Rezervasyon: http://localhost:5195/rezervasyon.html (müşteri hesabı ister, sayfadan açılır)
 - Araç park etme: http://localhost:5195/park.html (yönetici girişi ister)
 - Örnek istekler: `ParkFlow.Presentation/ParkFlow.Presentation.http`
 - Geliştirme yöneticisi: `admin` / `Admin123!` (`appsettings.Development.json`)
@@ -29,6 +30,8 @@ Development dışında `Jwt__Key` ortam değişkeni (en az 32 bayt) zorunludur. 
 | 6 saate kadar | 270 TL |
 | 12 saate kadar | 450 TL |
 | 24 saate kadar | 700 TL |
+
+Rezervasyonda park ücretine sabit 150 TL rezervasyon ücreti eklenir (`PricingService.ReservationFee`).
 
 24 saatten sonra her tam gün 700 TL, kalan süre yeniden tablodan hesaplanır. Kural `Tariffs.cs` içindedir.
 

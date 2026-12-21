@@ -19,8 +19,8 @@ public class ReservationRepository(ParkFlowDbContext context)
         DateTime startUtc, DateTime endUtc, CancellationToken ct = default) =>
         await Overlapping(startUtc, endUtc).Select(r => r.ParkingSpotId).ToHashSetAsync(ct);
 
-    public async Task<IReadOnlyList<Reservation>> GetOngoingAsync(DateTime atUtc, CancellationToken ct = default) =>
-        await Active.Where(r => r.StartUtc <= atUtc && atUtc < r.EndUtc).ToListAsync(ct);
+    public async Task<IReadOnlyList<Reservation>> GetUnfinishedAsync(DateTime nowUtc, CancellationToken ct = default) =>
+        await Active.Where(r => r.EndUtc > nowUtc).OrderBy(r => r.StartUtc).ToListAsync(ct);
 
     public Task<bool> HasUnfinishedAsync(int spotId, DateTime nowUtc, CancellationToken ct = default) =>
         Active.AnyAsync(r => r.ParkingSpotId == spotId && r.EndUtc > nowUtc, ct);

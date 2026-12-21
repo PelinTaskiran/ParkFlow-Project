@@ -61,6 +61,28 @@ public sealed class ReservationTests : IDisposable
     }
 
     [Fact]
+    public async Task Rezervasyonda_park_ucretine_150_TL_eklenir()
+    {
+        Assert.Equal(150m + 150m, (await _db.NewReservations().CreateAsync(_db.Request(10, 12))).TotalPrice);
+        Assert.Equal(200m, (await _db.NewSessions().ParkAsync(_db.TruckSpotId, "34A1")).Price); // elle parkta eklenmez
+    }
+
+    [Fact]
+    public async Task Rezervasyon_saatleri_baslamadan_da_gorunur_bitince_veya_iptalde_kalkar()
+    {
+        var first = await _db.NewReservations().CreateAsync(_db.Request(10, 12));
+        await _db.NewReservations().CreateAsync(_db.Request(14, 15));
+        async Task<int[]> StartHours() => [.. (await _db.NewSpots().GetOccupancyAsync())
+            .Spots.Single(s => s.Id == _db.CarSpotId).Reservations.Select(r => r.StartUtc.Hour)];
+
+        Assert.Equal(new[] { 10, 14 }, await StartHours());
+        await _db.NewReservations().CancelAsync(first.Id);
+        Assert.Equal(new[] { 14 }, await StartHours());
+        _db.Clock.Now = TestDatabase.Today.Date.AddHours(15);
+        Assert.Empty(await StartHours());
+    }
+
+    [Fact]
     public async Task Okunan_tarihler_UTC_ve_plaka_duzenlenmis_gelir()
     {
         var created = await _db.NewReservations().CreateAsync(_db.Request(10, 12));
@@ -74,9 +96,10 @@ public sealed class ReservationTests : IDisposable
     public async Task Musait_yerler_dolu_ve_farkli_turdeki_yerleri_icermez()
     {
         var day = TestDatabase.Today.Date;
-        Assert.Single(await _db.NewSpots().GetAvailableAsync(VehicleType.Car, day.AddHours(10), day.AddHours(12)));
+        var spot = Assert.Single(await _db.NewSpots().GetAvailableAsync(VehicleType.Car, day.AddHours(10), day.AddHours(12)));
 
-        await _db.NewReservations().CreateAsync(_db.Request(10, 12));
+        var reservation = await _db.NewReservations().CreateAsync(_db.Request(10, 12));
+        Assert.Equal(reservation.TotalPrice, spot.TotalPrice); // ekranda görülen ücret, kaydedilen ücrettir
 
         Assert.Empty(await _db.NewSpots().GetAvailableAsync(VehicleType.Car, day.AddHours(11), day.AddHours(13)));
         Assert.Single(await _db.NewSpots().GetAvailableAsync(VehicleType.Car, day.AddHours(12), day.AddHours(13)));

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParkFlow rezervasyon</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header>
+    <h1>ParkFlow</h1>
+    <nav><a href="index.html">Dolu yerler</a><a href="rezervasyon.html" aria-current="page">Rezervasyon</a><a href="park.html">Araç park et</a></nav>
+    <p id="connection" role="status">Bağlanıyor</p>
+  </header>
+  <main>
+    <form id="login" class="login" hidden>
+      <h2>Müşteri girişi</h2>
+      <label>Kullanıcı adı <input id="user-name" autocomplete="username" required minlength="3" maxlength="50"></label>
+      <label>Parola (en az 8 karakter) <input id="password" type="password" autocomplete="current-password" required minlength="8"></label>
+      <button name="action" value="login">Giriş yap</button>
+      <button name="action" value="register" class="secondary">Yeni hesap aç</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+
+    <section id="booking" hidden>
+      <form id="details" class="details">
+        <label>Başlangıç <input id="start" type="datetime-local" required></label>
+        <label>Bitiş <input id="end" type="datetime-local" required></label>
+        <label>Plaka <input id="plate" class="plate" maxlength="15" autocomplete="off" spellcheck="false" placeholder="34 ABC 123" required></label>
+        <button id="reserve" disabled>Rezervasyon yap</button>
+      </form>
+      <p id="message" class="message" role="status"></p>
+      <div class="lot">
+        <div id="row-top" class="row"></div>
+        <div class="lane"><p id="summary"></p></div>
+        <div id="row-bottom" class="row"></div>
+      </div>
+
+      <div class="mine-title">
+        <h2>Rezervasyonlarım</h2>
+        <button id="logout" type="button" class="secondary">Oturumu kapat</button>
+      </div>
+      <p id="no-reservations" hidden>Henüz rezervasyonunuz yok.</p>
+      <ul id="reservations" class="reservations"></ul>
+    </section>
+  </main>
+  <script src="js/signalr.min.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/rezervasyon.js"></script>
+</body>
+</html>

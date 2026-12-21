@@ -15,7 +15,7 @@ public class ParkingFacade(
     public Task<OccupancySnapshot> GetOccupancyAsync(CancellationToken ct = default) =>
         spots.GetOccupancyAsync(ct);
 
-    public Task<IReadOnlyList<SpotDto>> GetAvailableSpotsAsync(
+    public Task<IReadOnlyList<AvailableSpotDto>> GetAvailableSpotsAsync(
         VehicleType vehicleType, DateTime startUtc, DateTime endUtc, CancellationToken ct = default) =>
         spots.GetAvailableAsync(vehicleType, startUtc, endUtc, ct);
 

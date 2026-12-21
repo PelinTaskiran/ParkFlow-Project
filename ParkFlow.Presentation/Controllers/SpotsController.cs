@@ -15,7 +15,7 @@ public class SpotsController(IParkingFacade parking) : ControllerBase
     public Task<OccupancySnapshot> Occupancy(CancellationToken ct) => parking.GetOccupancyAsync(ct);
 
     [HttpGet("available")]
-    public Task<IReadOnlyList<SpotDto>> Available(
+    public Task<IReadOnlyList<AvailableSpotDto>> Available(
         VehicleType vehicleType, DateTimeOffset start, DateTimeOffset end, CancellationToken ct) =>
         parking.GetAvailableSpotsAsync(vehicleType, start.UtcDateTime, end.UtcDateTime, ct);
 

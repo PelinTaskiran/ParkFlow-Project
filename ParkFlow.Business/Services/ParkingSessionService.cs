@@ -61,8 +61,8 @@ public class ParkingSessionService(IUnitOfWork unitOfWork, PricingService pricin
             return new(plate, session.EnteredAtUtc,
                 pricing.Calculate(session.ParkingSpot!.VehicleType, session.EnteredAtUtc, now));
 
-        var reservation = (await unitOfWork.Reservations.GetOngoingAsync(now, ct))
-            .FirstOrDefault(r => r.PlateNumber == plate)
+        var reservation = (await unitOfWork.Reservations.GetUnfinishedAsync(now, ct))
+            .FirstOrDefault(r => r.PlateNumber == plate && r.StartUtc <= now)
             ?? throw new NotFoundException($"{plate} plakalı araç otoparkta değil.");
         return new(plate, reservation.StartUtc, reservation.TotalPrice);
     }

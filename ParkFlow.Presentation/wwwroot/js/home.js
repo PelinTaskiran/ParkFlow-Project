@@ -46,9 +46,12 @@ setInterval(refreshVehicle, REFRESH_MS);
 
 startLive(snapshot => {
   const cars = snapshot.spots.filter(spot => spot.vehicleType === "Car");
-  const taken = cars.filter(spot => spot.isOccupied).length;
-  document.getElementById("summary").textContent = `${taken} dolu, ${cars.length - taken} boş`;
+  const reserved = cars.filter(spot => spot.reservations.length > 0).length;
+  const taken = cars.filter(spot => spot.isOccupied && spot.reservations.length === 0).length;
+  document.getElementById("summary").textContent =
+    `${taken} dolu, ${reserved} rezerve, ${cars.length - taken - reserved} boş`;
   renderLot(snapshot.spots, spot => {
+    if (spot.reservations.length > 0) return reservedElement(spot, spot.reservations);
     const node = element("div", spot.isOccupied ? "spot taken" : "spot");
     node.append(element("span", "code", spot.code), element("span", "", spot.isOccupied ? "Dolu" : "Boş"));
     return node;

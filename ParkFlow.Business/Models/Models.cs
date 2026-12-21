@@ -11,7 +11,20 @@ public record ReservationDto(
 
 public record SpotDto(int Id, string Code, VehicleType VehicleType, bool IsActive);
 
-public record SpotOccupancy(int Id, string Code, VehicleType VehicleType, bool IsOccupied);
+/// <param name="ParkingPrice">Sorgulanan aralığın park ücreti.</param>
+/// <param name="ReservationFee">Park ücretine eklenen sabit rezervasyon ücreti.</param>
+public record AvailableSpotDto(
+    int Id, string Code, VehicleType VehicleType, decimal ParkingPrice, decimal ReservationFee)
+{
+    public decimal TotalPrice => ParkingPrice + ReservationFee;
+}
+
+public record TimeSlot(DateTime StartUtc, DateTime EndUtc);
+
+/// <param name="IsOccupied">Şu anda araç var veya bir rezervasyonun saati içinde.</param>
+/// <param name="Reservations">Süren ve gelecekteki rezervasyonların saatleri.</param>
+public record SpotOccupancy(
+    int Id, string Code, VehicleType VehicleType, bool IsOccupied, IReadOnlyList<TimeSlot> Reservations);
 
 /// <summary>Plaka sorgusunun herkese açık cevabı. Aracın nerede durduğunu bilerek içermez.</summary>
 /// <param name="CurrentPrice">Araç şu an çıksa ödenecek tutar; rezervasyonda önceden belirlenen toplam.</param>

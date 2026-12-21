@@ -36,7 +36,7 @@ public sealed class ParkingSessionTests : IDisposable
         await Assert.ThrowsAsync<NotFoundException>(() => _db.NewSessions().FindByPlateAsync("34ABC123"));
 
         _db.Clock.Now = TestDatabase.Today.Date.AddHours(11);
-        Assert.Equal(150m, (await _db.NewSessions().FindByPlateAsync("34ABC123")).CurrentPrice);
+        Assert.Equal(300m, (await _db.NewSessions().FindByPlateAsync("34ABC123")).CurrentPrice);
     }
 
     [Fact]

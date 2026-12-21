@@ -8,7 +8,7 @@ public interface IParkingFacade
 {
     Task<OccupancySnapshot> GetOccupancyAsync(CancellationToken ct = default);
 
-    Task<IReadOnlyList<SpotDto>> GetAvailableSpotsAsync(
+    Task<IReadOnlyList<AvailableSpotDto>> GetAvailableSpotsAsync(
         VehicleType vehicleType, DateTime startUtc, DateTime endUtc, CancellationToken ct = default);
 
     Task<ReservationDto> CreateReservationAsync(CreateReservationCommand command, CancellationToken ct = default);

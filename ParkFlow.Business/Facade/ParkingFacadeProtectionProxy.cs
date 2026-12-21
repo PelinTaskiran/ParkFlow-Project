@@ -15,7 +15,7 @@ public class ParkingFacadeProtectionProxy(IParkingFacade inner, ICurrentUser cur
     public Task<OccupancySnapshot> GetOccupancyAsync(CancellationToken ct = default) =>
         inner.GetOccupancyAsync(ct);
 
-    public Task<IReadOnlyList<SpotDto>> GetAvailableSpotsAsync(
+    public Task<IReadOnlyList<AvailableSpotDto>> GetAvailableSpotsAsync(
         VehicleType vehicleType, DateTime startUtc, DateTime endUtc, CancellationToken ct = default) =>
         inner.GetAvailableSpotsAsync(vehicleType, startUtc, endUtc, ct);
 

@@ -1,4 +1,3 @@
-const TOKEN_KEY = "parkflow-token";
 const CAR = `<svg viewBox="0 0 130 64"><g fill="#11181f"><rect x="20" y="0" width="22" height="8" rx="3"/>
 <rect x="88" y="0" width="22" height="8" rx="3"/><rect x="20" y="56" width="22" height="8" rx="3"/>
 <rect x="88" y="56" width="22" height="8" rx="3"/></g><rect x="2" y="4" width="126" height="56" rx="18" fill="#2f7de1"/>
@@ -9,7 +8,6 @@ const CAR = `<svg viewBox="0 0 130 64"><g fill="#11181f"><rect x="20" y="0" widt
 
 const car = document.getElementById("car");
 const plate = document.getElementById("plate");
-let token = sessionStorage.getItem(TOKEN_KEY);
 let snapshot = null;
 let busy = false;
 
@@ -29,24 +27,7 @@ function showLogin(needed) {
   document.getElementById("parking").hidden = needed;
 }
 
-async function api(path, options = {}) {
-  let response;
-  try {
-    response = await fetch(`api/${path}`, {
-      ...options,
-      headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }) }
-    });
-  } catch {
-    throw new Error("Sunucuya ulaşılamadı.");
-  }
-  if (response.ok) return response.json();
-  if (response.status === 401 && token) {
-    token = null;
-    sessionStorage.removeItem(TOKEN_KEY);
-    showLogin(true);
-  }
-  throw new Error(await readError(response));
-}
+const { api, setToken, isLoggedIn } = createClient("parkflow-token", () => showLogin(true));
 
 async function run(action) {
   if (busy) return;
@@ -74,6 +55,8 @@ const exit = session => run(async () => {
 });
 
 function spotElement(spot, session) {
+  // Aracın ne zaman çıkacağı bilinmediğinden rezervasyonu olan yere park edilemez.
+  if (spot.reservations.length > 0) return reservedElement(spot, spot.reservations);
   if (!spot.isOccupied) {
     const button = element("button", "spot");
     button.type = "button";
@@ -89,20 +72,18 @@ function spotElement(spot, session) {
     const image = element("div", "car-image");
     image.innerHTML = CAR;
     node.append(image, element("span", "", session.plateNumber));
-  } else {
-    node.append(element("span", "", "Rezervasyonlu"));
-  }
-  if (session) {
     const button = element("button", "exit", "Çıkış yap");
     button.type = "button";
     button.addEventListener("click", () => exit(session));
     node.append(button);
+  } else {
+    node.append(element("span", "", "Dolu")); // araç kaydı henüz gelmedi
   }
   return node;
 }
 
 async function render() {
-  if (!token || !snapshot) return;
+  if (!isLoggedIn() || !snapshot) return;
   const current = snapshot;
   let sessions;
   try {
@@ -155,21 +136,20 @@ document.getElementById("login").addEventListener("submit", async event => {
       method: "POST",
       body: JSON.stringify({ userName: document.getElementById("user-name").value, password: password.value })
     });
-    token = result.token;
+    setToken(result.token);
     await api("sessions"); // yönetici değilse burada 403 döner
-    sessionStorage.setItem(TOKEN_KEY, token);
     password.value = "";
     showLogin(false);
     await render();
   } catch (failure) {
-    token = null;
+    setToken(null);
     error.textContent = failure.message;
   }
 });
 
 car.innerHTML = CAR;
 plate.value = samplePlate();
-showLogin(!token);
+showLogin(!isLoggedIn());
 startLive(latest => {
   snapshot = latest;
   render();

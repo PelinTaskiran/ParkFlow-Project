@@ -1,6 +1,6 @@
+using System.Text.Json;
 using ParkFlow.Business.Abstractions;
 using ParkFlow.Business.Facade;
-using ParkFlow.Business.Models;
 
 namespace ParkFlow.Presentation.Realtime;
 
@@ -16,7 +16,7 @@ public class OccupancyRefreshWorker(
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        List<SpotOccupancy>? previous = null;
+        string? previous = null;
         using var timer = new PeriodicTimer(Interval);
 
         while (await timer.WaitForNextTickAsync(stoppingToken))
@@ -26,11 +26,11 @@ public class OccupancyRefreshWorker(
                 await using var scope = scopes.CreateAsyncScope();
                 var facade = scope.ServiceProvider.GetRequiredService<IParkingFacade>();
                 var snapshot = await facade.GetOccupancyAsync(stoppingToken);
-                var occupied = snapshot.Spots.Where(s => s.IsOccupied).ToList();
+                var current = JsonSerializer.Serialize(snapshot.Spots);
 
-                if (previous is null || !previous.SequenceEqual(occupied))
+                if (current != previous)
                     await notifier.NotifyAsync(snapshot);
-                previous = occupied;
+                previous = current;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {

@@ -62,7 +62,7 @@ public sealed class TestDatabase : IDisposable
     public ParkingSessionService NewSessions(IUnitOfWork? unitOfWork = null) =>
         new(unitOfWork ?? NewUnitOfWork(), Pricing, Clock);
 
-    public SpotService NewSpots(IUnitOfWork? unitOfWork = null) => new(unitOfWork ?? NewUnitOfWork(), Clock);
+    public SpotService NewSpots(IUnitOfWork? unitOfWork = null) => new(unitOfWork ?? NewUnitOfWork(), Pricing, Clock);
 
     /// <summary>Bugün verilen saatler (UTC) için A01'e rezervasyon isteği.</summary>
     public CreateReservationCommand Request(int startHour, int endHour) => new(

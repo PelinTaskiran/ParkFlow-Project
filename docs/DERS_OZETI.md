@@ -32,6 +32,8 @@ Repository ve UnitOfWork, projenin verilen katman yapısının parçasıdır.
 4. Aynı plakayı başka bir yere park etmeyi deneyin: 409 Conflict.
 5. **Çıkış yap** düğmesine basın. Yer ana sayfada yeniden boşalır.
 
+Rezervasyon için: `rezervasyon.html` sayfasında yeni hesap açın, saatleri ve boş bir yeri seçin. Yer üç sayfada da mavi "Rezerve edildi" olur ve saatleri yazar. Park ücretine 150 TL rezervasyon ücreti eklenir. Aynı yer aynı saatlerde ikinci kez seçilemez.
+
 ## Gelebilecek sorular
 
 - **Factory Method, Strategy gibi görünmüyor mu?** `ITariff` nesneleri gerçekten birbirinin yerine geçebilir. Ancak tarife dışarıdan seçilip bir bağlama takılmaz; onu yaratıcının `CreateTariff()` metodu üretir. Vurgulanan, nesnenin nasıl üretildiğidir.

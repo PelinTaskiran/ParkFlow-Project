@@ -36,7 +36,7 @@ public class ReservationService(
             if (await unitOfWork.Sessions.IsSpotTakenAsync(spot.Id, ct))
                 throw new ConflictException($"{spot.Code} numaralı yerde çıkış saati belli olmayan bir araç var.");
 
-            var price = pricing.Calculate(spot.VehicleType, command.StartUtc, command.EndUtc);
+            var price = pricing.CalculateReservation(spot.VehicleType, command.StartUtc, command.EndUtc);
             var reservation = spot.Reserve(
                 command.UserId, plate, command.StartUtc, command.EndUtc, price, UtcNow);
 
